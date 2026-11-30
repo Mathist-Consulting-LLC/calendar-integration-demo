@@ -1,0 +1,71 @@
+{
+  "CAL-IDENTITY/AC1": [
+    "test_reconciliation.ReconciliationTests.test_source_identity_is_normalized_before_duplicate_detection",
+    "test_reconciliation.ReconciliationTests.test_real_missing_word_does_not_collide_with_absent_identity",
+    "test_reconciliation.ReconciliationTests.test_title_only_match_is_not_used"
+  ],
+  "CAL-IDEMPOTENCY/AC1": [
+    "test_reconciliation.ReconciliationTests.test_create_update_and_skip_decisions",
+    "test_reconciliation.ReconciliationTests.test_second_apply_is_idempotent"
+  ],
+  "CAL-IDEMPOTENCY/AC2": [
+    "test_cli_contract.CliContractTests.test_portfolio_apply_reload_is_idempotent"
+  ],
+  "CAL-FIELDS/AC1": [
+    "test_workflow_contract.WorkflowContractTests.test_update_preserves_unmanaged_fields_and_identity"
+  ],
+  "CAL-VALIDATION/AC1": [
+    "test_workflow_contract.WorkflowContractTests.test_invalid_source_never_reaches_provider",
+    "test_models.MappingTests.test_rejects_inverted_time_range"
+  ],
+  "CAL-VALIDATION/AC2": [
+    "test_models.MappingTests.test_maps_explicit_timezone_to_utc",
+    "test_models.MappingTests.test_rejects_offset_that_disagrees_with_timezone",
+    "test_models.MappingTests.test_accepts_denver_daylight_time_offset",
+    "test_models.MappingTests.test_rejects_nonexistent_denver_spring_forward_hour",
+    "test_models.MappingTests.test_fallback_rejects_spring_forward_gap",
+    "test_models.MappingTests.test_fall_back_hour_accepts_each_explicit_offset",
+    "test_models.MappingTests.test_fallback_fall_back_hour_accepts_each_explicit_offset",
+    "test_models.MappingTests.test_fallback_rejects_offset_mismatch",
+    "test_models.MappingTests.test_malformed_timezone_keys_are_controlled_validation_errors",
+    "test_models.MappingTests.test_fractional_second_interval_preserves_positive_duration",
+    "test_models.MappingTests.test_denver_fallback_rejects_years_outside_supported_range"
+  ],
+  "CAL-CANCELLATION/AC1": [
+    "test_workflow_contract.WorkflowContractTests.test_cancellation_never_reaches_provider"
+  ],
+  "CAL-AMBIGUITY/AC1": [
+    "test_workflow_contract.WorkflowContractTests.test_ambiguous_or_invalid_identity_never_reaches_provider",
+    "test_reconciliation.ReconciliationTests.test_duplicate_provider_ids_block_all_writes_and_leave_rows_untouched",
+    "test_reconciliation.ReconciliationTests.test_empty_provider_id_is_a_clear_review_without_write"
+  ],
+  "CAL-APPROVAL/AC1": [
+    "test_reconciliation.ReconciliationTests.test_dry_run_does_not_modify_state",
+    "test_reconciliation.ReconciliationTests.test_unapproved_change_is_not_written",
+    "test_workflow_contract.WorkflowContractTests.test_unapproved_change_never_reaches_provider",
+    "test_cli_contract.CliContractTests.test_dry_run_writes_no_files_and_approval_flags_are_paired"
+  ],
+  "CAL-APPROVAL/AC2": [
+    "test_workflow_contract.WorkflowContractTests.test_prewrite_recheck_stops_changed_plan",
+    "test_reconciliation.ReconciliationTests.test_provider_verifies_source_and_provider_identity_before_update",
+    "test_reconciliation.ReconciliationTests.test_uncertain_create_is_rechecked_before_a_later_apply_in_same_batch"
+  ],
+  "CAL-RECOVERY/AC1": [
+    "test_reconciliation.ReconciliationTests.test_provider_failure_is_reported_without_write",
+    "test_workflow_contract.WorkflowContractTests.test_failure_does_not_block_later_safe_item"
+  ],
+  "CAL-RECOVERY/AC2": [
+    "test_reconciliation.ReconciliationTests.test_uncertain_create_blocks_blind_retry_and_duplicate",
+    "test_cli_contract.CliContractTests.test_uncertainty_survives_cli_reload"
+  ],
+  "CAL-OFFLINE/AC1": [
+    "test_network_boundary.NetworkBoundaryTests.test_workflow_completes_when_network_connections_are_forbidden",
+    "test_cli_contract.CliContractTests.test_portfolio_apply_reload_is_idempotent",
+    "test_cli_contract.CliContractTests.test_uncertainty_survives_cli_reload",
+    "test_cli_contract.CliContractTests.test_dry_run_writes_no_files_and_approval_flags_are_paired"
+  ],
+  "CAL-OFFLINE/AC2": [
+    "test_storage.StorageTests.test_guard_rejects_unrelated_path",
+    "test_storage.StorageTests.test_reset_removes_only_known_generated_json_files"
+  ]
+}

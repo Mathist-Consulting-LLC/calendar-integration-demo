@@ -22,7 +22,16 @@ This self-initiated demo is derived from engineering patterns in an internal cal
 - blocks ambiguous matches, invalid records, cancellations, and uncertain writes for review;
 - demonstrates repeat-run idempotency and deterministic provider failures.
 
-## Requirements
+## Behavior contracts and ownership
+
+- [Requirements index and versioned catalog](requirements/README.md)
+- [Plain-language behavior and acceptance tests](requirements/guide.md)
+- [Component charter](docs/component-charter.md)
+- [Workflow adoption and deliberate omissions](docs/workflow-adoption.md)
+
+These contracts describe this offline simulation, not the production scheduler.
+
+## Runtime requirements
 
 - Python 3.11 or newer
 - Git only for the optional publication audit
@@ -67,6 +76,7 @@ Run all tests:
 
 ```powershell
 python -m unittest discover -s tests -v
+python scripts/check_requirements.py
 ```
 
 Reset only known generated state/report files:
@@ -119,5 +129,9 @@ See [`docs/design-notes.md`](docs/design-notes.md) for source-of-truth, identity
 ## Attribution and license decision
 
 The implementation uses only the Python standard library. It was written specifically for this demo and does not copy production source files, configuration, credentials, event data, or internal documentation.
+
+The documentation organization follows the maintainer's personal workflow practices.
+There is no evidence that this demo was built with a customer Kit, and no such
+attribution is claimed.
 
 This project is available under the [MIT License](LICENSE).
