@@ -13,7 +13,7 @@ Whitespace around an ID is trimmed consistently; two different IDs can share a t
 
 **Contract:** Match only canonical, nonempty source IDs; titles and missing-value display labels are not identity.
 
-**Example:** An event with ID " a " matches "a"; the literal ID "<missing>" remains valid.
+**Example:** An event with ID ` a ` matches `a`; the literal ID `<missing>` remains valid.
 
 **Source:** https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#source-of-truth-and-stable-identity
 

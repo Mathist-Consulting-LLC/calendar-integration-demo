@@ -6,7 +6,7 @@
       "revision": 1,
       "statement": "Match only canonical, nonempty source IDs; titles and missing-value display labels are not identity.",
       "plain_language": "Whitespace around an ID is trimmed consistently; two different IDs can share a title.",
-      "positive_example": "An event with ID \" a \" matches \"a\"; the literal ID \"<missing>\" remains valid.",
+      "positive_example": "An event with ID ` a ` matches `a`; the literal ID `<missing>` remains valid.",
       "kind": "mandatory",
       "lifecycle": "accepted",
       "source": {
