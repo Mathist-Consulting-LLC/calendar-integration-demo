@@ -27,6 +27,10 @@ class WorkflowContractTests(unittest.TestCase):
 
     def test_invalid_source_never_reaches_provider(self):
         for field in source():
+            with self.subTest(field=field, omitted=True):
+                event = source()
+                del event[field]
+                self.assert_held([event], state([provider_row()]))
             for value in (None, '', ' '):
                 with self.subTest(field=field, value=value):
                     self.assert_held([source(**{field: value})], state([provider_row()]))
