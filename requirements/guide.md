@@ -164,7 +164,7 @@ Dry-run leaves state and files unchanged; CLI rejects apply without approval and
 
 ### CAL-APPROVAL/AC2
 
-A changed pre-write plan stops mutation; provider rejects mismatched update identity and unresolved outcomes.
+A pre-write recheck that changes the planned action, source ID or provider ID stops mutation; provider rejects mismatched update identity and unresolved outcomes.
 
 - [`test_workflow_contract.WorkflowContractTests.test_prewrite_recheck_stops_changed_plan`](../tests/test_workflow_contract.py)
 - [`test_reconciliation.ReconciliationTests.test_provider_verifies_source_and_provider_identity_before_update`](../tests/test_reconciliation.py)

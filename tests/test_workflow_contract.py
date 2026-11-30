@@ -56,15 +56,19 @@ class WorkflowContractTests(unittest.TestCase):
         self.assertEqual(report['outcome_summary'], {'not_approved': 1})
 
     def test_prewrite_recheck_stops_changed_plan(self):
-        current = state()
-        initial = build_plan([source()], current)
-        held = [PlanItem('source-1', 'review', 'State changed after planning')]
-        with patch('calendar_demo.workflow.build_plan', side_effect=[initial, held]), \
-                patch('calendar_demo.workflow.SimulatedProvider.apply') as apply:
-            after, report = execute([source()], current, apply=True, approved_actions={'create'})
-        apply.assert_not_called()
-        self.assertEqual(after, state())
-        self.assertEqual(report['outcome_summary'], {'review': 1})
+        for action, source_id, provider_id in (('review', 'source-1', ''),
+                                               ('create', 'changed-source', ''),
+                                               ('create', 'source-1', 'changed-provider')):
+            with self.subTest(action=action, source_id=source_id, provider_id=provider_id):
+                current = state()
+                initial = build_plan([source()], current)
+                held = [PlanItem(source_id, action, 'State changed after planning', provider_id=provider_id)]
+                with patch('calendar_demo.workflow.build_plan', side_effect=[initial, held]), \
+                        patch('calendar_demo.workflow.SimulatedProvider.apply') as apply:
+                    after, report = execute([source()], current, apply=True, approved_actions={'create'})
+                apply.assert_not_called()
+                self.assertEqual(after, state())
+                self.assertEqual(report['outcome_summary'], {'review': 1})
 
     def test_update_preserves_unmanaged_fields_and_identity(self):
         current = state([provider_row(description='Old', provider_note='Keep fictional note')])

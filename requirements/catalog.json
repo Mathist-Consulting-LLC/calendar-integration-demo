@@ -222,7 +222,7 @@
         },
         {
           "id": "AC2",
-          "statement": "A changed pre-write plan stops mutation; provider rejects mismatched update identity and unresolved outcomes."
+          "statement": "A pre-write recheck that changes the planned action, source ID or provider ID stops mutation; provider rejects mismatched update identity and unresolved outcomes."
         }
       ],
       "rationale": "Preserve the documented standalone simulation contract under issue #3.",
