@@ -1,0 +1,304 @@
+{
+  "schema_version": 2,
+  "requirements": [
+    {
+      "id": "CAL-IDENTITY",
+      "revision": 1,
+      "statement": "Match only canonical, nonempty source IDs; titles and missing-value display labels are not identity.",
+      "plain_language": "Whitespace around an ID is trimmed consistently; two different IDs can share a title.",
+      "positive_example": "An event with ID \" a \" matches \"a\"; the literal ID \"<missing>\" remains valid.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#source-of-truth-and-stable-identity",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Canonical duplicates require review, absent IDs do not collide with a literal label, and titles alone never match."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-IDEMPOTENCY",
+      "revision": 1,
+      "statement": "Plan create/update/skip from managed-field differences and perform no repeat write after a successful reconciliation.",
+      "plain_language": "A successful run brings managed fields into agreement so repeating it does no work.",
+      "positive_example": "The portfolio scenario applies two operations, then zero on the next run.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#idempotency",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Zero, changed and matching destinations plan create, update and skip; a repeated successful create does not duplicate."
+        },
+        {
+          "id": "AC2",
+          "statement": "Persisted portfolio state is read on the second CLI run; both create and update become skips with zero operations."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-FIELDS",
+      "revision": 1,
+      "statement": "Update only title, description, start_utc, end_utc and timezone, retaining destination identity and unmanaged values.",
+      "plain_language": "The source owns the five managed fields; unrelated destination data stays intact.",
+      "positive_example": "An update changes the description while retaining a fictional provider note.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#idempotency",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "A successful update preserves provider/source identity and an unmanaged field, then skips on repeat."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-VALIDATION",
+      "revision": 1,
+      "statement": "Require nonblank source identity, title, description, timezone, scheduled/canceled status and offset-aware increasing timestamps consistent with the named timezone; invalid inputs require review.",
+      "plain_language": "Incomplete or inconsistent source records must not overwrite good destination data.",
+      "positive_example": "A missing description is held for review without calling the provider.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#validation-and-cancellation",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Missing/blank required fields, invalid status, malformed or naive timestamps and nonpositive ranges cannot reach provider.apply or change state."
+        },
+        {
+          "id": "AC2",
+          "statement": "UTC mapping preserves fractional seconds, rejects timezone mismatch and spring gaps, accepts explicit fall-fold offsets, and enforces the Denver fallback 2007-2037 boundary."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-CANCELLATION",
+      "revision": 1,
+      "statement": "Canceled source events require human review; never automatically create, update or delete them.",
+      "plain_language": "Cancellation is a review decision in this simulation, not a delete command.",
+      "positive_example": "A canceled event with an existing destination leaves that destination untouched.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#validation-and-cancellation",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Canceled events with zero or one destination match report review and never call provider.apply or mutate state."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-AMBIGUITY",
+      "revision": 1,
+      "statement": "Duplicate source-feed IDs, multiple destination source matches, empty destination IDs or duplicate provider IDs block affected planning for review; invalid destination identities block all planned writes.",
+      "plain_language": "Do not guess which record to change when identity is missing or ambiguous.",
+      "positive_example": "Two destination records sharing one source ID are left untouched.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#validation-and-cancellation",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Source duplicates, destination source ambiguity and malformed destination identities produce review without provider.apply or state changes."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-APPROVAL",
+      "revision": 1,
+      "statement": "Default to dry-run; apply only explicitly approved create/update action types, with identity and uncertainty checks repeated before mutation.",
+      "plain_language": "A plan is not permission to write; approvals are by action type for the current run.",
+      "positive_example": "Approving create does not authorize an update.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/README.md#quick-start",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Dry-run leaves state and files unchanged; CLI rejects apply without approval and approval without apply; unapproved changes never reach the provider."
+        },
+        {
+          "id": "AC2",
+          "statement": "A changed pre-write plan stops mutation; provider rejects mismatched update identity and unresolved outcomes."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-RECOVERY",
+      "revision": 1,
+      "statement": "Report simulated pre-write failures without mutation; persist uncertain-write markers and hold later writes for that source until manual resolution, without blind replay.",
+      "plain_language": "A lost response can mean the write happened. Preserve the marker and ask for review instead of retrying.",
+      "positive_example": "The uncertain-create scenario contains one destination record and a marker after reload; the next run writes nothing.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/docs/design-notes.md#uncertain-outcomes",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Pre-write provider failures report no operation; other safe items still proceed, with summaries matching observed outcomes."
+        },
+        {
+          "id": "AC2",
+          "statement": "An uncertain create records its actual simulated operation and durable marker; a fresh CLI invocation holds it for review without another write."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    },
+    {
+      "id": "CAL-OFFLINE",
+      "revision": 1,
+      "statement": "Keep the demo credential-free and local-only, using fictional fixtures and a simulated provider; write only generated scenario state/report files and reset only known files.",
+      "plain_language": "This portfolio example does not contact or validate a real calendar service.",
+      "positive_example": "Tests run with network connections forbidden and use temporary local generated files.",
+      "kind": "mandatory",
+      "lifecycle": "accepted",
+      "source": {
+        "pointer": "https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/issues/3; preserved baseline: https://github.com/Mathist-Consulting-LLC/calendar-integration-demo/blob/9c3f1534f30915a38dc1f757ea973ff596d5060b/README.md#safety-and-limitations",
+        "authority": "explicit-user",
+        "date": "2026-11-30"
+      },
+      "owner": "Mathist Consulting maintainers",
+      "scope": "repository",
+      "applicability": [
+        "calendar-demo"
+      ],
+      "dependencies": [],
+      "supersedes": [],
+      "acceptance": [
+        {
+          "id": "AC1",
+          "statement": "Workflow and CLI fixture scenarios complete with socket connections forbidden and no credentials; dry-run creates no files."
+        },
+        {
+          "id": "AC2",
+          "statement": "Storage rejects paths outside generated and reset preserves unrelated files."
+        }
+      ],
+      "rationale": "Preserve the documented standalone simulation contract under issue #3.",
+      "failure_example": "A reconciliation changes destination state without the required safety decision.",
+      "assertions": [],
+      "changes": []
+    }
+  ]
+}

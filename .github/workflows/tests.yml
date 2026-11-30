@@ -22,3 +22,5 @@ jobs:
         run: python -c "from zoneinfo import ZoneInfo; ZoneInfo('America/Denver')"
       - name: Run system and forced-fallback timezone tests
         run: python -m unittest discover -s tests -v
+      - name: Check requirement traceability and generated guide
+        run: python scripts/check_requirements.py
